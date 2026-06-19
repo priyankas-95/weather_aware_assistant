@@ -134,9 +134,11 @@ Another small drift happened in the advice output. The logic was correct, but on
 
 ### When did I use the Builder Hammer?
 
-I used the Builder Hammer in small places rather than rewriting the whole project manually. One example was when the test failed for the rain advice. I inspected the pytest failure, understood that the issue was wording rather than logic, and then steered the AI to update only `advice_engine.py`.
+I used the Builder Hammer in small places rather than rewriting the whole project manually. One example was when the rain-advice test failed because the advice wording did not clearly include “leave early.” I inspected the pytest failure, understood that the problem was wording rather than logic, and then steered the AI to update only advice_engine.py.
 
-I also manually created the initial project structure, added the PRD and rules files, set up Git, and added a `.gitignore` file when Python generated a `__pycache__` folder. These were small but important manual steps to keep the project organized.
+Another Builder Hammer moment happened after the tests passed. When I ran the actual app manually, the events command worked, but the advice command could not fetch weather for locations like Houston, TX and Sunnyvale, CA. This showed me that passing the full city/state string directly into Open-Meteo geocoding was not reliable. I had to step in, identify that the issue was in the location-normalization step, and steer the AI to update only weather_client.py so it could handle city/state locations better.
+
+I also manually created the initial project structure, added the PRD and rules files, set up Git, and added a .gitignore file when Python generated a __pycache__ folder. These were small but important manual steps to keep the project organized.
 
 ### What was my most successful steering prompt?
 
