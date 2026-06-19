@@ -20,7 +20,7 @@ def _build_advice_parts(event: CalendarEvent, weather: WeatherData) -> list[str]
     # High precipitation probability
     if weather.precipitation_probability > 50:
         advice_parts.append("☔ High chance of rain: bring an umbrella")
-        advice_parts.append("⏰ Consider leaving 10-15 minutes early")
+        advice_parts.append("⏰ Plan to leave early—about 10-15 minutes ahead of schedule")
 
     # Any precipitation amount
     if weather.precipitation_amount > 0:
