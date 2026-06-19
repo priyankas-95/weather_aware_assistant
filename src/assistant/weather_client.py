@@ -45,11 +45,19 @@ def _safe_float(value: Any) -> float:
         return 0.0
 
 
+def _normalize_location_for_geocoding(location: str) -> str:
+    """Normalize a location string before sending it to Open-Meteo geocoding."""
+    normalized = location.strip()
+    if "," in normalized:
+        normalized = normalized.split(",", 1)[0].strip()
+    return normalized
+
+
 def get_weather_for_location(location: str) -> WeatherData:
     """Return normalized weather data for a named location using Open-Meteo.
 
     Args:
-        location: A city or place name (e.g., "Houston").
+        location: A city or place name (e.g., "Houston, TX").
 
     Raises:
         ValueError: If the location cannot be found.
@@ -58,8 +66,16 @@ def get_weather_for_location(location: str) -> WeatherData:
     Returns:
         WeatherData: normalized weather information.
     """
+    normalized_location = _normalize_location_for_geocoding(location)
+    if not normalized_location:
+        raise ValueError("Location must not be empty.")
+
     try:
-        geo_resp = requests.get(GEOCODING_URL, params={"name": location, "count": 1}, timeout=10)
+        geo_resp = requests.get(
+            GEOCODING_URL,
+            params={"name": normalized_location, "count": 1},
+            timeout=10,
+        )
         geo_resp.raise_for_status()
     except requests.RequestException as exc:
         raise RuntimeError(f"Network error during geocoding: {exc}") from exc
