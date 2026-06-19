@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project is a command-line weather-aware personal assistant. It reads a local schedule from `calendar.json`, fetches weather data using the Open-Meteo API, and gives practical advice for each scheduled event.
+This project is a command line weather aware personal assistant. It reads a local schedule from `calendar.json`, fetches weather data using the Open-Meteo API, and gives practical advice for each scheduled event.
 
 The purpose of this project is not just to build a working app, but to practice AI-assisted software development through orchestration. I used the PRD and rules files to guide the AI agent instead of asking it to generate the whole project at once.
 
@@ -100,6 +100,8 @@ On Windows PowerShell, run:
 $env:PYTHONPATH="src"
 python -m pytest
 ```
+Latest local test results:
+26 passed
 
 The tests cover:
 
